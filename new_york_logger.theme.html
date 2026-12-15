@@ -5,8 +5,8 @@
     AUTHOR: © SKYE TRICKSTER (Vincent)
     TUMBLR: @mxstball
     GITHUB: @skye-trickster
-    VERSION: 0.3.1
-    RELEASE DATE: 25 April 2026
+    VERSION: 0.3.2
+    RELEASE DATE: 14 December 2026
     GET THE THEME:
     TEXT ICON CREDIT: GOOGLE MATERIAL
 -->
@@ -962,6 +962,10 @@
                 display: none;
             }
 
+            .like_button {
+                display: flex;
+            }
+
             @media screen and (min-width: 900px) {
                 #heading {
                     position: sticky;
@@ -1579,6 +1583,21 @@
                                         </div>
                                     {/block:RebloggedFrom}
                                     </div>
+                                    <div class="additional-info">
+                                        <div class="notes-check">
+                                            <div class="notes-count">{NoteCountWithLabel}</div>
+                                            <div class="not-hamburger">
+                                                <div></div>
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                        <div class="actions">
+                                            {LikeButton}
+                                            {ReblogButton}
+                                            <button title="Show tags" onclick="togglePostTags(event)" class="material-symbols-outlined tag-toggle">label_off</button>
+                                        </div>
+                                    </div>
                                 </div>
                             {block:title}
                                 <h1 class="post-title">{Title}</h1>
@@ -1587,6 +1606,17 @@
                             <div class="post-body">
                                 {body}
                             </div>
+                            {block:HasTags}
+                                <footer>
+                                    <ul class="tag-list">
+                                        {block:Tags}
+                                            <li class="tag">
+                                                <a href="{TagURL}">{Tag}</a>
+                                            </li>
+                                        {/block:Tags}
+                                    </ul>
+                                </footer>
+                            {/block:HasTags}
                         </div>
                     </article>
                 {/block:Posts}
