@@ -5,8 +5,8 @@
     AUTHOR: © SKYE TRICKSTER (Vincent)
     TUMBLR: @mxstball
     GITHUB: @skye-trickster
-    VERSION: 0.3.2
-    RELEASE DATE: 14 December 2026
+    VERSION: 0.3.3
+    RELEASE DATE: 21 December 2026
     GET THE THEME:
     TEXT ICON CREDIT: GOOGLE MATERIAL
 -->
@@ -27,6 +27,10 @@
 
         <meta name="text:Status Title" content="Status">
         <meta name="text:Status Text" content="Status Name">
+
+        <meta name="if:Show Description" content="1">
+        <meta name="if:Show Subtext" content="1">
+        <meta name="text:Subtext" content="">
 
         <!--  CUSTOM LINKS -->
         <meta name="if:Open custom links in a new tab" content="1">
@@ -706,9 +710,13 @@
 
             .post-heading .additional-info {
                 display: flex;
-                justify-content: space-between;
+                justify-content: flex-end;
                 align-items: flex-end;
                 margin-top: 8px;
+            }
+
+            .post-heading .additional-info.with-notes {
+                justify-content: space-between;
             }
 
             .additional-info .actions {
@@ -1194,6 +1202,12 @@
                     border-inline-start: none;
                 }
 
+                #side-panel .secondary-nav ul li a.no-icon::before,
+                #side-panel .secondary-nav ul li a.no-icon::after {
+                    border: none;
+                    display: none;
+                }
+
                 #side-panel .secondary-nav ul li a:hover {
                     background-color: var(--side-panel-link-hover-color);
                 }
@@ -1583,15 +1597,17 @@
                                         </div>
                                     {/block:RebloggedFrom}
                                     </div>
-                                    <div class="additional-info">
-                                        <div class="notes-check">
-                                            <div class="notes-count">{NoteCountWithLabel}</div>
-                                            <div class="not-hamburger">
-                                                <div></div>
-                                                <div></div>
-                                                <div></div>
+                                    <div class="additional-info{block:NoteCount} with-notes{/block:NoteCount}">
+                                        {block:NoteCount}
+                                            <div class="notes-check">
+                                                <div class="notes-count">{NoteCountWithLabel}</div>
+                                                <div class="not-hamburger">
+                                                    <div></div>
+                                                    <div></div>
+                                                    <div></div>
+                                                </div>
                                             </div>
-                                        </div>
+                                        {/block:NoteCount}
                                         <div class="actions">
                                             {LikeButton}
                                             {ReblogButton}
@@ -1625,5 +1641,74 @@
             </div>
         </main>
 
+        <aside id="side-panel">
+            <div class="sidebar">
+                <div class="additional-intro">
+                    {block:IfShowSubtext}
+                    <h2>{text:Subtext}</h2>
+                    {/block:IfShowSubtext}
+                    {block:IfShowDescription}
+                    <div class="description">
+                        <p>{Description}</p>
+                    </div>
+                    {/block:IfShowDescription}
+                </div>
+                <nav class="secondary-nav">
+                    <ul>
+                        <li>
+                            <a href="#">
+                                <span class="material-symbols-outlined icon">person</span>
+                                <span class="text">Muses</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="material-symbols-outlined icon">menu_book</span>
+                                <span class="text">Rules</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="material-symbols-outlined icon">globe</span>
+                                <span class="text">World</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="popular-tags">
+                    <div title="Hide tags" class="tag-title">
+                        <span class="material-symbols-outlined icon">collapse_content</span>
+                        <h2 class="title-text">Primary Muses</h2>
+                    </div>
+                    <div class="tag-list">
+                        <ul>
+                            <li><a href="#">muse leaf</a></li>
+                            <li><a href="#">muse zinnia</a></li>
+                            <li><a href="#">muse rayquaza</a></li>
+                            <li><a href="#">muse heidi</a></li>
+                            <li><a href="#">muse lauren</a></li>
+                            <li><a href="#">muse lati</a></li>
+                            <li><a href="#">muse melony</a></li>
+                            <li><a href="#">muse hilda</a></li>
+                            <li><a href="#">muse serena</a></li>
+                            <li><a href="#">muse nergal</a></li>
+                        </ul>
+                    </div>
+                </div>
+                {block:HasPages}
+                <nav class="secondary-nav">
+                    <ul>
+                        {block:Pages}
+                        <li>
+                            <a class="no-icon" href="{URL}">
+                                <span class="text">{Label}</span>
+                            </a>
+                        </li>
+                        {/block:Pages}
+                    </ul>
+                </nav>
+                {/block:HasPages}
+            </div>
+        </aside>
     </body>
 </html>
